@@ -2,6 +2,7 @@ PVSS.py
 
 # Manuscripts, review material, and local LaTeX settings
 /paper/
+/mobile/VALIDATION.md
 /.vscode/settings.json
 *.tex
 *.bib
@@ -14,3 +15,12 @@ PVSS.py
 /tmp/pdfs/
 /experiments/**/*.pdf
 /experiments/**/*.png
+
+# Local caches and build artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+/mobile/ios/com.apple.DeveloperTools/
+*.xcappdata/
+/Off_chain.txt
+/ganache_output.txt

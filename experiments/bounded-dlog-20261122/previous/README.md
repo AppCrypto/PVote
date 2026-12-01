@@ -23,7 +23,7 @@ The reusable-table path is a measurement-only variant using the same group opera
 
 ## Files and reproduction
 
-`raw.json` is the original report. `samples.csv` retains all ten observations; `summary.csv` and `summary.json` give the statistics above. `manifest.json` records source and executable hashes, commands, build environment, and data checksums. The manuscript embeds the primary result directly in LaTeX and does not load these files.
+`raw.json` is the original report. `samples.csv` retains all ten observations; `summary.csv` and `summary.json` give the statistics above. `manifest.json` records source and executable hashes, commands, build environment, and data checksums.
 
 Run from the repository root, choosing a new directory to preserve existing observations:
 

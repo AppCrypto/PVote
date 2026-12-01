@@ -1,6 +1,6 @@
 # Three-scheme generation on iPhone 13
 
-Figure 12(a) uses these three complete runs on the same physical iPhone 13 (`iPhone14,5`), iOS 26.6.2 (23G90), Release without a debugger. All 720 accepted measurements use fresh transcripts; each of the 24 scheme/score-width points has 30 samples.
+This dataset contains three complete runs on the same physical iPhone 13 (`iPhone14,5`), iOS 26.6.2 (23G90), Release without a debugger. All 720 accepted measurements use fresh transcripts; each of the 24 scheme/score-width points has 30 samples.
 
 - Native arm64 Go 1.25.4, `GOMAXPROCS=1`, default garbage collection enabled.
 - Parameters `(n,l,t)=(10,5,7)`, score widths kappa=1,...,8, budget B=2^kappa-1. PriScore has three registered voters. Every scheme uses the same cyclic distribution of B over five coordinates.
@@ -34,4 +34,4 @@ python3 mobile/summarize_comparison.py \
 
 `raw.csv` contains all 720 samples; `summary.csv` contains the 24 pooled groups. `comparison_with_mac.csv` presents the retained native Mac observations alongside the phone observations. Timing ratios describe these runs and do not establish a general hardware ranking. The same implemented generation functions, numerical parameters and Go runtime policy are used; the operating systems and benchmark harnesses differ.
 
-All 24 phone means and SDs are embedded inline in Figure 12(a). Figure 12(b) retains the earlier Mac verification measurements, and its platform is identified in the caption. The Mac generation dataset is retained separately for reference. RB-PVSS independent ranges, PriScore fixed total budget, and the explicitly labeled 3PVSS bit-plane adaptation retain their different ballot semantics.
+The Mac generation dataset is retained separately for comparison. RB-PVSS independent ranges, PriScore fixed total budget, and the explicitly labeled 3PVSS bit-plane adaptation retain their different ballot semantics.

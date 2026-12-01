@@ -1,9 +1,7 @@
 # 3PVSS reproduction
 
 This package implements the individual-commitment construction
-`Lambda_RO^indv` and the binary multi-candidate voting protocol in Baghery,
-Makri, and Suryakari, *Packed Pre-Constructed PVSS for Randomness Generation
-and E-Voting*.
+`Lambda_RO^indv` and binary multi-candidate voting.
 
 `Share`, `Verify`, `OptimisticReconstruct`, and `PessimisticReconstruct`
 implement the complete native `Lambda_RO^indv` interface. The pessimistic path
@@ -17,5 +15,5 @@ homomorphically accumulates each plane, verifies reconstruction shares, and
 performs bounded discrete-log decoding before binary weighting.
 
 The implementation uses the same BN254 G1 backend as the other baselines.
-`PublicBallotBytes` follows the communication accounting stated in the 3PVSS
-paper, so figures compare the cited wire format rather than Go object sizes.
+`PublicBallotBytes` reports the serialized public transcript size, excluding
+Go object overhead.

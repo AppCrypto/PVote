@@ -1,14 +1,12 @@
 # PriScore reproduction
 
-This package implements the protocol interfaces and Algorithms 1--4 in
-Yang et al., *PriScore: Blockchain-Based Self-Tallying Election System
-Supporting Score Voting* (IEEE TIFS 2021):
+This package implements PriScore using the following interfaces:
 
 `Setup`, `KeyGen`, `KeyDerive`, `Commit`, `VerifyCommit`, `Vote`,
 `VerifyVote`, `SelfTally`, `RecoverForAbsent`, `VerifyRecovery`, and
 `TallyWithAbort`.
 
-The paper's multiplicative group is instantiated with BN254 G1. Its
+Group operations use BN254 G1. The
 one-out-of-`(B+1)` statements are Fiat--Shamir OR proofs, and witnesses are
 shared between the commitment and encrypted-ballot equations. The sum proofs,
 signed pairwise masks, abort correction values, and correction proofs are all

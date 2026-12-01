@@ -1,6 +1,6 @@
 # Native Mac transcript generation: retained reference
 
-This dataset initially restored the transcript-generation panel of Figure 12 and is retained as a reference. Figure 12(a) now uses the physical iPhone data in `experiments/iphone/comparison-20261121/`. All three Mac generation paths here were executed on the same Apple M4 Mac (Mac16,12), 10 logical CPUs, 16 GiB RAM, macOS 26.5.2.
+This dataset records native Mac transcript-generation timings. Physical iPhone measurements are in `experiments/iphone/comparison-20261121/`. All three Mac generation paths here were executed on the same Apple M4 Mac (Mac16,12), 10 logical CPUs, 16 GiB RAM, macOS 26.5.2.
 
 - Native Go 1.25.4, optimized build, `GOMAXPROCS=1`, default garbage collection enabled.
 - Fixed `(n,l,t)=(10,5,7)`, `kappa=1,...,8`, `B=2^kappa-1`. PriScore has three registered voters. The same cyclic distribution of B over five coordinates is used in all schemes.
@@ -26,7 +26,7 @@ Run a new native Mac experiment from the repository root (use a new output direc
 ./scripts/run_score_generation.sh experiments/mac-generation-rerun
 ```
 
-Recompute the published summaries from the retained reports:
+Recompute the summaries from the retained reports:
 
 ```sh
 python3 mobile/summarize_comparison.py \
@@ -35,6 +35,6 @@ python3 mobile/summarize_comparison.py \
   --hardware-metadata experiments/mac-generation-20261121/hardware_metadata.json
 ```
 
-`raw.csv` contains 720 sample measurements; `summary.csv` has 24 scheme/score-width groups. Full input checksums and the measured-source fingerprint are recorded in `analysis_manifest.json` and the raw metadata. The current Figure 12(a) embeds the separate iPhone means and SDs directly in LaTeX; these Mac generation observations remain available for comparison.
+`raw.csv` contains 720 sample measurements; `summary.csv` has 24 scheme/score-width groups. Full input checksums and the measured-source fingerprint are recorded in `analysis_manifest.json` and the raw metadata.
 
 RB-PVSS supports independent coordinate ranges, whereas PriScore imposes a fixed total-score budget. The 3PVSS comparison is explicitly a bit-plane adaptation. Matching the numerical score scale does not make their ballot semantics or trust assumptions identical.

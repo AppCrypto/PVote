@@ -21,7 +21,7 @@ xcodebuild -project mobile/ios/PVote.xcodeproj -scheme PVote \
 
 ## Measure
 
-In **Benchmark**, select the three paper configurations or the full 23-point
+In **Benchmark**, select the three preset configurations or the full 23-point
 curve. Parameters use `(n,l,t)` order. Default runs use 3 warmups and 30 samples
 per configuration. Keep the app in the foreground, disable Low Power Mode,
 and wait for nominal temperature. Interrupted samples are saved and labeled.

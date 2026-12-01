@@ -1,6 +1,6 @@
 # iPhone voter-generation measurements
 
-Figure 6 and the current paper text use the three completed cooled rechecks below: **2,070 fresh ballots, 90 samples per configuration**. The earlier measurements are retained as historical records.
+This dataset contains three completed cooled runs: **2,070 fresh ballots, 90 samples per configuration**. The earlier measurements are retained as historical records.
 
 ## Current data
 
@@ -19,7 +19,7 @@ python3 mobile/summarize.py \
   --out experiments/iphone
 ```
 
-`raw.csv` contains all 2,070 measurements. `summary.csv` contains 23 groups of 90 samples. SD is the sample standard deviation over all 90 observations, including variation between runs; P95 uses the nearest-rank definition. All means and SDs are embedded directly in `paper/main.R1.tex`; the paper does not load CSV files. The observations are not smoothed or adjusted to enforce monotonicity.
+`raw.csv` contains all 2,070 measurements. `summary.csv` contains 23 groups of 90 samples. SD is the sample standard deviation over all 90 observations, including variation between runs; P95 uses the nearest-rank definition. The observations are not smoothed or adjusted to enforce monotonicity.
 
 ### Rechecked n=100 points
 
@@ -45,4 +45,4 @@ At `(100,19,59)`, pooled P95 is **73.036 ms**, with mean encoding **0.688 ms**. 
 - The initial recheck before the cooling policy produced one complete 690-sample run in `recheck-20261121/raw/`, with fair thermal state, followed by an interrupted descending-order run in `recheck-20261121/diagnostic/`. The interrupted report contains 426 samples and records the overheat interruption. These are diagnostic records and are excluded from the current three-run dataset.
 - Current measured-build source SHA-256: `d29d3d56bdc51a77965eb09afadf5a9afed4e3e810bad32a4ed340728927bd63`.
 
-These experiments measure local generation and encoding, not energy, submission-to-acceptance latency, or degraded-connectivity behavior. The existing on-chain figures use the earlier Solidity verifier. These rechecks show variation between runs but do not isolate its causes.
+These experiments measure local generation and encoding, not energy, submission-to-acceptance latency, or degraded-connectivity behavior. The archived on-chain measurements use the earlier Solidity verifier. These rechecks show variation between runs but do not isolate its causes.
