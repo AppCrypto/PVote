@@ -2,10 +2,7 @@ module PVote
 
 go 1.22.0
 
-require (
-	github.com/ethereum/go-ethereum v1.14.6
-	github.com/joho/godotenv v1.5.1
-)
+require github.com/ethereum/go-ethereum v1.14.6
 
 require (
 	github.com/DataDog/zstd v1.4.5 // indirect

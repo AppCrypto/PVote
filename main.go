@@ -9,9 +9,8 @@ import (
 	rbpvss "PVote/crypto/RBPVSS"
 )
 
-// The CLI is a direct executable trace of the six RB-PVSS interfaces in the
-// paper. Blockchain settlement is demonstrated separately by ./web; it is not
-// part of the RB-PVSS primitive.
+// The CLI runs the complete RB-PVSS setup, sharing, verification, aggregation,
+// decryption, and reconstruction flow.
 func main() {
 	n := flag.Int("n", 7, "number of talliers/shareholders")
 	l := flag.Int("l", 2, "number of ballot coordinates")

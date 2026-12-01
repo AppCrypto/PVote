@@ -22,4 +22,4 @@ done
 private_key=$(sed -n 's/^PRIVATE_KEY_1=//p' .env | head -n 1)
 test -n "$private_key" || { echo "PRIVATE_KEY_1 is missing from .env" >&2; exit 1; }
 PVOTE_EVM_URL="http://127.0.0.1:8545" PVOTE_EVM_PRIVATE_KEY="$private_key" \
-  GOCACHE="${TMPDIR:-/tmp}/pvote-go-cache" go test -p 1 -v ./chain/rbpvss ./web
+  GOCACHE="${TMPDIR:-/tmp}/pvote-go-cache" go test -p 1 -count=1 -v ./chain/rbpvss
