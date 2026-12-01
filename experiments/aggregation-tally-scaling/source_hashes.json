@@ -1,0 +1,11 @@
+{
+  "baselines/tallybench/bench.go": "9997478ad42c201a9d71ff6757ae3fa2f35367f61993a587f8d3ec24424daa08",
+  "baselines/tallybench/bench_test.go": "328e8f7d7cf520abcdcbb5fcf29eecc639c56a8131e1877f0c5e3c179a914e7e",
+  "cmd/tally-scaling-bench/main.go": "20abdfc1e39facab9b04f2edc1ff26c199f1ebd307c2a4de48ff3845da1b59af",
+  "baselines/internal/ec/ec.go": "45dad3d9e343289892c3c3f88c05932f3f88f7f2b3222a6ecc9f84c6ed594675",
+  "baselines/priscore/priscore.go": "4356f6e06d3c8e227b6e3d3a2ba4b9180ebc0d86c8cb0ee06488f6882ee0353d",
+  "baselines/threepvss/threepvss.go": "687127ac65bd4b05e8ea4d391cd3b0cf2f16a416128636a2b4942cb76d505316",
+  "crypto/RBPVSS/rbpvss.go": "1be9bf61a3e1f8e554186230614bb15ec5df92b48285bfc265f60ef3db098551",
+  "go.mod": "d0fad0685499029eb6430eff95d5382bef52a6ab5ac3ee0f285831ec473f1048",
+  "scripts/summarize_tally_scaling.py": "5a2ca2dc7e0a89cd15870e09da14c2716316337719122a35f45129f7c23565bb"
+}
