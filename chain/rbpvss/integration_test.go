@@ -132,6 +132,54 @@ func TestGoTranscriptAndSolidityVerifierAgree(t *testing.T) {
 		t.Fatalf("accepted count after replay=%v, err=%v", accepted, err)
 	}
 
+	// The old challenge permits solving for a false share after hashing A/B.
+	// Exercise the actual deployed bytecode, and ensure rejection is atomic.
+	for _, bindBase := range []bool{false, true} {
+		A := new(bn256.G1).ScalarMult(pp.PP1.G0, big.NewInt(7))
+		B := new(bn256.G1).ScalarMult(pp.PP1.H0, big.NewInt(11))
+		points := []*bn256.G1{pp.PK[0], instance.C[0], A, B}
+		if bindBase {
+			points = append([]*bn256.G1{pp.PP1.G0}, points...)
+		}
+		h := sha256.New()
+		for _, point := range points {
+			h.Write(point.Marshal())
+		}
+		chi := new(big.Int).Mod(new(big.Int).SetBytes(h.Sum(nil)), bn256.Order)
+		z := new(big.Int).Mod(new(big.Int).Sub(big.NewInt(7), new(big.Int).Mul(chi, secretKeys[0])), bn256.Order)
+		inverse := new(big.Int).ModInverse(z, bn256.Order)
+		if inverse == nil {
+			t.Fatal("unexpected zero forged response")
+		}
+		share := new(bn256.G1).ScalarMult(new(bn256.G1).Add(B,
+			new(bn256.G1).Neg(new(bn256.G1).ScalarMult(instance.C[0], chi))), inverse)
+		honest, _, err := core.Decrypt(pp, instance.C[0], secretKeys[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		if bytes.Equal(share.Marshal(), honest.Marshal()) {
+			t.Fatal("forged share unexpectedly correct")
+		}
+		if core.PVerify(pp, 1, share, instance.C[0], &core.DecryptionProof{A: A, B: B, Chi: chi, Z: z}) {
+			t.Fatal("Go accepted false share")
+		}
+		tx, err = verifier.SubmitDecryptionShare(auth, big.NewInt(1), G1Point(share), G1Point(A), G1Point(B), chi, z)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if receipt := waitReceipt(t, client, tx); receipt.Status != types.ReceiptStatusFailed {
+			t.Fatal("Solidity accepted adaptive false share")
+		}
+		count, err := verifier.DecryptionShareCount(nil)
+		if err != nil || count.Sign() != 0 {
+			t.Fatalf("forgery changed share count: %v, %v", count, err)
+		}
+		submitted, err := verifier.SubmittedShare(nil, big.NewInt(1))
+		if err != nil || submitted {
+			t.Fatalf("forgery marked shareholder submitted: %v, %v", submitted, err)
+		}
+	}
+
 	for i := 0; i < pp.Threshold; i++ {
 		share, proof, err := core.Decrypt(pp, instance.C[i], secretKeys[i])
 		if err != nil {

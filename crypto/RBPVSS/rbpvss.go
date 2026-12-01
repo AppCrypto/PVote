@@ -379,7 +379,8 @@ func Decrypt(pp *PublicParameters, ciphertext *bn256.G1, secretKey *big.Int) (*b
 		A: new(bn256.G1).ScalarMult(pp.PP1.G0, r),
 		B: new(bn256.G1).ScalarMult(share, r),
 	}
-	proof.Chi = hashG1(pk, ciphertext, proof.A, proof.B)
+	// Bind the complete statement before the prover computes its response.
+	proof.Chi = hashG1(pp.PP1.G0, pk, ciphertext, share, proof.A, proof.B)
 	proof.Z = subMod(r, mulMod(proof.Chi, secretKey))
 	return share, proof, nil
 }
@@ -401,7 +402,7 @@ func PVerify(pp *PublicParameters, index int, share, ciphertext *bn256.G1, proof
 	)
 	return equalG1(proof.A, expectedA) &&
 		equalG1(proof.B, expectedB) &&
-		equalScalar(proof.Chi, hashG1(pk, ciphertext, proof.A, proof.B))
+		equalScalar(proof.Chi, hashG1(pp.PP1.G0, pk, ciphertext, share, proof.A, proof.B))
 }
 
 // Recon implements RB-PVSS.Recon(pp,{(i,sh_i)},{U_d},S'). It reconstructs

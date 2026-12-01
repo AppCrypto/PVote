@@ -208,6 +208,70 @@ func TestPVerifyRecomputesChallenge(t *testing.T) {
 	}
 }
 
+// Reproduce the reviewer's adaptive-share attack: choose A and B, hash the
+// incomplete statement, then solve for a false share after computing z.
+func TestPVerifyRejectsAdaptiveShareForgery(t *testing.T) {
+	pp, keys, err := Setup(128, 4, 3, 2, Interval{Min: 0, Max: 5})
+	if err != nil {
+		t.Fatal(err)
+	}
+	instance := mustShare(t, pp, []int64{2, 3})
+	ciphertext := instance.C[0]
+	honestShare, honestProof, err := Decrypt(pp, ciphertext, keys[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !PVerify(pp, 1, honestShare, ciphertext, honestProof) {
+		t.Fatal("rejected honest proof")
+	}
+	if honestProof.Chi.Cmp(hashG1(pp.PP1.G0, pp.PK[0], ciphertext, honestShare, honestProof.A, honestProof.B)) != 0 {
+		t.Fatal("challenge does not match the paper's complete statement")
+	}
+	for _, bindBase := range []bool{false, true} {
+		name := "legacy hash"
+		if bindBase {
+			name = "base bound but share omitted"
+		}
+		t.Run(name, func(t *testing.T) {
+			proof := &DecryptionProof{
+				A: new(bn256.G1).ScalarMult(pp.PP1.G0, big.NewInt(7)),
+				B: new(bn256.G1).ScalarMult(pp.PP1.H0, big.NewInt(11)),
+			}
+			points := []*bn256.G1{pp.PK[0], ciphertext, proof.A, proof.B}
+			if bindBase {
+				points = append([]*bn256.G1{pp.PP1.G0}, points...)
+			}
+			proof.Chi = hashG1(points...)
+			proof.Z = subMod(big.NewInt(7), mulMod(proof.Chi, keys[0]))
+			inverse := new(big.Int).ModInverse(proof.Z, bn256.Order)
+			if inverse == nil {
+				t.Fatal("unexpected zero response")
+			}
+			share := new(bn256.G1).ScalarMult(addG1(proof.B,
+				new(bn256.G1).Neg(new(bn256.G1).ScalarMult(ciphertext, proof.Chi))), inverse)
+			if equalG1(share, honestShare) {
+				t.Fatal("forged share unexpectedly correct")
+			}
+			if !equalG1(proof.A, addG1(new(bn256.G1).ScalarMult(pp.PP1.G0, proof.Z), new(bn256.G1).ScalarMult(pp.PK[0], proof.Chi))) ||
+				!equalG1(proof.B, addG1(new(bn256.G1).ScalarMult(share, proof.Z), new(bn256.G1).ScalarMult(ciphertext, proof.Chi))) {
+				t.Fatal("forgery must satisfy both verification equations")
+			}
+			if PVerify(pp, 1, share, ciphertext, proof) {
+				t.Fatal("accepted adaptive false share")
+			}
+		})
+	}
+	// An otherwise valid proof omitting only g0 must also be rejected.
+	// Use a known randomizer so that both equations hold under this hash.
+	honestProof.A = new(bn256.G1).ScalarMult(pp.PP1.G0, big.NewInt(7))
+	honestProof.B = new(bn256.G1).ScalarMult(honestShare, big.NewInt(7))
+	honestProof.Chi = hashG1(pp.PK[0], ciphertext, honestShare, honestProof.A, honestProof.B)
+	honestProof.Z = subMod(big.NewInt(7), mulMod(honestProof.Chi, keys[0]))
+	if PVerify(pp, 1, honestShare, ciphertext, honestProof) {
+		t.Fatal("accepted hash omitting g0")
+	}
+}
+
 func TestAggregateVerifiedRejectsAtomically(t *testing.T) {
 	pp, _, err := Setup(128, 4, 3, 2, Interval{Min: 0, Max: 5})
 	if err != nil {

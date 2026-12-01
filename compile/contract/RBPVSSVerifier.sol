@@ -110,7 +110,7 @@ contract RBPVSSVerifier {
         G1Point memory ciphertext = aggregateC[index - 1];
         require(_equal(A, _add(_mul(g0, z), _mul(pk, chi))), "A");
         require(_equal(B, _add(_mul(share, z), _mul(ciphertext, chi))), "B");
-        require(chi == _hash4(pk, ciphertext, A, B), "challenge");
+        require(chi == _hashDecryption(g0, pk, ciphertext, share, A, B), "challenge");
         submittedShare[index] = true;
         shareIndices.push(index);
         decryptedShares.push(share);
@@ -229,8 +229,8 @@ contract RBPVSSVerifier {
         return magnitude == 0 ? 0 : Q - magnitude;
     }
 
-    function _hash4(G1Point memory x1, G1Point memory x2, G1Point memory x3, G1Point memory x4) internal pure returns (uint256) {
-        return uint256(sha256(abi.encodePacked(x1.X,x1.Y,x2.X,x2.Y,x3.X,x3.Y,x4.X,x4.Y))) % Q;
+    function _hashDecryption(G1Point memory base, G1Point memory pk, G1Point memory ciphertext, G1Point memory share, G1Point memory A, G1Point memory B) internal pure returns (uint256) {
+        return uint256(sha256(abi.encodePacked(base.X,base.Y,pk.X,pk.Y,ciphertext.X,ciphertext.Y,share.X,share.Y,A.X,A.Y,B.X,B.Y))) % Q;
     }
 
     function _equal(G1Point memory x, G1Point memory y) internal pure returns (bool) { return x.X == y.X && x.Y == y.Y; }
